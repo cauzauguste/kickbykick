@@ -1,0 +1,47 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KickByKick — Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">KickByKick</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="sneakers.html">Sneakers</a>
+      <a href="auctions.html">Auctions</a>
+    </nav>
+    <div class="nav-right"><a href="login.html">Login</a> <a href="cart.html">Cart</a></div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>KickByKick — Community-Priced Sneaker Marketplace</h1>
+        <p class="small-muted">Community votes affect market value in real-time.</p>
+        <p style="margin-top:12px"><a class="btn" href="sneakers.html">Shop Now</a></p>
+      </div>
+      <img src="Gemini_Generated_Image_hr4aqthr4aqthr4a.png" alt="store" style="max-width:300px;height:auto;border-radius:8px">
+    </section>
+
+    <section style="margin-top:18px">
+      <h2>Featured Sneakers</h2>
+      <div id="featured" class="grid" style="min-height:120px"></div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h2>How Voting Works</h2>
+      <p class="small-muted">Registered users can upvote or downvote a sneaker's quality. The net vote adjusts the displayed market value.</p>
+    </section>
+  </main>
+  <footer class="footer">675 Ponce De Leon Ave NE, Atlanta, GA • Follow us on social</footer>
+
+  <script src="products.js"></script>
+  <script>
+    // Render featured (top 3 by vote)
+    (function(){const root=document.getElementById('featured');if(!root) return;const top=window.PRODUCTS.slice().sort((a,b)=>b.voteScore-a.voteScore).slice(0,3);top.forEach(p=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img src="${p.image}"><h3>${p.name}</h3><div class="meta"><span class="badge">${p.brand}</span><span class="small-muted">$${p.currentPrice}</span></div><div style="margin-top:8px"><a class="btn" href="sneaker-detail.html?id=${p.id}">View</a></div>`;root.appendChild(d)})})();
+  </script>
+</body>
+</html>
